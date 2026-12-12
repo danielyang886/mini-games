@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>浮漂小钓 · Mini Games</title>
+<link rel="stylesheet" href="./lake.css">
+</head>
+<body>
+<header><a href="../../">← 游戏大厅</a><button id="new">换一局 ↻</button></header>
+<main>
+<h1>浮漂小钓</h1>
+<p id="hint">浮漂下沉时提竿，五竿比总重量</p>
+<div id="lake">
+<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#ffa886"/><stop offset="1" stop-color="#ffe6a1"/></linearGradient>
+<linearGradient id="water" x2="0" y2="1"><stop stop-color="#98e9cf"/><stop offset="1" stop-color="#3296ad"/></linearGradient>
+<path id="pine" d="M0 0l-13 31h6l-13 23h40L7 31h6Z"/>
+<g id="fish" stroke="#232445" stroke-width="4" stroke-linejoin="round">
+<path fill="#ff845b" d="M-39 0L-64 -21V21ZM-15 -14Q-7 -42 21 -18"/>
+<path d="M-40 0Q-1 -49 47 0Q-1 49 -40 0Z" fill="#ffce56"/>
+<path d="M13 -17Q1 0 13 17M-6 -4L-19 0L-8 6" fill="none"/>
+<circle cx="26" cy="-3" r="3"/>
+</g>
+<g id="pad"><path d="M45 0A45 13 0 1 1 36 -8L5 -2Z" fill="#55bf86" stroke="#266d69" stroke-width="3"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0H640V145H0Z"/>
+<circle fill="#fff5bf" cx="387" cy="91" r="51"/>
+<path fill="#cc8895" d="M0 94L118 30L223 97L276 74L363 122L475 61L512 79L640 29V150H0Z"/>
+<path fill="#686e97" d="M0 70Q158 75 268 136Q465 136 640 49V144H0Z"/>
+<path stroke="#513b59" stroke-width="3" fill="none" d="M245 37q10 0 14 7q3 -7 14 -7m10 -13q7 0 10 5q3 -5 10 -5"/>
+<g fill="#28616a"><use href="#pine" x="90" y="59"/><use href="#pine" x="126" y="76"/><use href="#pine" x="169" y="88"/><use href="#pine" x="487" y="81"/><use href="#pine" x="518" y="63"/><use href="#pine" x="545" y="45"/>
+<path d="M0 74Q170 110 240 140H0ZM640 56Q511 120 414 140H640Z"/></g>
+<path fill="url(#water)" d="M0 140H640V360H0Z"/>
+<g fill="none" stroke-linecap="round">
+<path stroke="#fff2b3" stroke-width="6" d="M342 144h89m-74 10h47m-24 12h37m-48 12h20"/>
+<path stroke="#daf9ec" stroke-width="4" d="M130 164h60m-14 21h40m225 28h64m-45 8h14M101 251h61m57 50h31m75 28h50M53 202h32m458 -31h30"/>
+</g>
+<use href="#pad" x="132" y="311"/><use href="#pad" x="523" y="280"/>
+<path fill="#ff99ac" stroke="#b44970" stroke-width="3" d="M524 279q-20 -1 -24 -20l15 5 9 -19 8 19 15 -6q-2 18 -23 21Z"/>
+<g opacity=".22" fill="#124269"><path d="M180 236q30 -28 67 0q-37 28 -67 0l-18 13v-26Z"/><path d="M452 301q-24 -21 -58 0q34 21 58 0l16 10v-20Z"/></g>
+<ellipse cx="320" cy="247" rx="58" ry="10" fill="none" stroke="white" stroke-width="3"/>
+<g id="float" stroke="#232445" stroke-width="4">
+<path d="M320 218V171"/><circle cx="320" cy="171" r="6" fill="#ff4b43"/>
+<circle cx="320" cy="226" r="23" fill="#fffaf0"/>
+<path d="M297 226a23 23 0 0 1 46 0Z" fill="#ff5043"/>
+</g>
+<path id="splash" d="M284 233l-20 -21m42 13l-4 -27m52 37l24 -21m-44 9l7 -28" stroke="white" stroke-width="8" stroke-linecap="round"/>
+<g id="haul"><use href="#fish" transform="translate(320 211) rotate(-18) scale(1.5)"/></g>
+</svg>
+<div id="score">0 克</div><div id="turn"></div>
+</div>
+<ol aria-label="每竿渔获（克）"></ol>
+<h2 role="status"></h2>
+<button id="play">抛竿</button>
+<p id="tip">点击按钮或按空格键</p>
+<button id="share" hidden>复制好友挑战链接</button>
+</main>
+<script type="module" src="./game.js"></script>
+</body></html>

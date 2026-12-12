@@ -23,7 +23,15 @@ try {
       await p.locator('a[href="./games/halfies/"]').click();
       await p.waitForSelector("#board");
       await p.locator("a.logo").click();
-      await p.waitForSelector("article");
+      await p.locator('a[href="./games/fishing/"]').click();
+      await p.waitForSelector("#play");
+      await p.screenshot({ path: "output/fishing-" + name + ".jpg" });
+      await p.tap("#play");
+      await p.waitForSelector("#lake.bite", { timeout: 6000 });
+      await p.keyboard.press("Space");
+      await p.waitForSelector("li.hit");
+      await p.locator("header a").click();
+      await p.waitForSelector("a.fishing");
       await p.goto(url + "?s=1234567");
       await p.waitForSelector("#pal", { state: "attached" });
       await p.evaluate(() => document.fonts.ready);
