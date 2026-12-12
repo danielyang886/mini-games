@@ -1,14 +1,16 @@
+# [▶ Try Foldscape online · 立即在线体验](https://danielyang886.github.io/Foldscape/)
+
 [English](#english) · [简体中文](#简体中文)
 
 # English
 
 ## Foldscape
 
-[Download v1.0.0](https://github.com/danielyang886/Foldscape/releases/tag/v1.0.0) · [Open the studio](https://foldscape-studio.spicylemur32768.chatgpt.site/) · [Design notes](docs/调研与设计.md) · [Release checks](docs/发布与验证.md)
+[Download v1.0.0](https://github.com/danielyang886/Foldscape/releases/tag/v1.0.0) · [Open the studio](https://danielyang886.github.io/Foldscape/) · [Mirror](https://foldscape-studio.spicylemur32768.chatgpt.site/) · [Design notes](docs/调研与设计.md) · [Release checks](docs/发布与验证.md)
 
 Make a picture that changes as you walk past it. Foldscape calculates individual pleat widths and prewarps two images for a pair of viewing positions. It includes three original image pairs and interfaces in English, Simplified Chinese and Brazilian Portuguese.
 
-![Foldscape with the Alpine Echo print](public/share.jpg)
+[![Foldscape with the Alpine Echo print](public/share.jpg)](https://danielyang886.github.io/Foldscape/)
 
 ### Make your first print
 
@@ -56,11 +58,11 @@ The model assumes flat, zero-thickness faces and one eye at the chosen position.
 
 ## Foldscape
 
-[下载 v1.0.0](https://github.com/danielyang886/Foldscape/releases/tag/v1.0.0) · [打开工作室](https://foldscape-studio.spicylemur32768.chatgpt.site/) · [调研与设计](docs/调研与设计.md) · [发布与验证](docs/发布与验证.md)
+[下载 v1.0.0](https://github.com/danielyang886/Foldscape/releases/tag/v1.0.0) · [在线体验](https://danielyang886.github.io/Foldscape/) · [备用站点](https://foldscape-studio.spicylemur32768.chatgpt.site/) · [调研与设计](docs/调研与设计.md) · [发布与验证](docs/发布与验证.md)
 
 做一张走过时会变换画面的折纸画。Foldscape 根据左右两个观察位置计算每个折面的宽度，提前校正两张图的透视。内置三组原创图稿，提供英语、简体中文和巴西葡萄牙语界面。
 
-![Foldscape 中文工作室](docs/工作室.png)
+[![Foldscape 中文工作室](docs/工作室.png)](https://danielyang886.github.io/Foldscape/)
 
 ### 制作第一幅作品
 
