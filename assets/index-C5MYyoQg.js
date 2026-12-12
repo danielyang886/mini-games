@@ -1,0 +1,1 @@
+import"./language-CQWG7UNI.js";`serviceWorker`in navigator&&navigator.serviceWorker.register(`./sw.js`);
