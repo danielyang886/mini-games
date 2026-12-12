@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>彗星换轨 · Mini Games</title>
+  <body style="--tint: #ffda78">
+    <header>
+      <a href="../../">← 小游戏厅</a><button id="share">分享同局</button>
+    </header>
+    <h1>彗星换轨</h1>
+    <p>
+      点击画面或按空格切换轨道。避开红色陨石，每过一道得 1 分，接住金星再加 2
+      分。
+    </p>
+    <nav>
+      <strong id="status" aria-live="polite"></strong><small id="best"></small>
+    </nav>
+    <main></main>
+    <aside></aside>
+    <footer>
+      <button id="reset">重玩本局</button><button id="next">换一局 ↗</button>
+    </footer>
+    <script type="module" src="./play.js"></script>
+  </body>
+</html>

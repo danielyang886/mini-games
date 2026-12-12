@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>野餐翻翻乐 · Mini Games</title>
+  <body style="--tint: #ffbd9f">
+    <header>
+      <a href="../../">← 小游戏厅</a><button id="share">分享同局</button>
+    </header>
+    <h1>野餐翻翻乐</h1>
+    <p>每次翻两张，相同得一分并继续。双人模式下，翻错就换人。</p>
+    <nav>
+      <strong id="status" aria-live="polite"></strong
+      ><select aria-label="模式">
+        <option>单人</option>
+        <option>同屏双人</option>
+      </select>
+    </nav>
+    <main></main>
+    <aside></aside>
+    <footer>
+      <button id="reset">重玩本局</button><button id="next">换一局 ↗</button>
+    </footer>
+    <script type="module" src="./play.js"></script>
+  </body>
+</html>
