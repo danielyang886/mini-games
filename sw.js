@@ -1,9 +1,9 @@
 const base=self.registration.scope
 const prefix='foldscape-'+base+'-'
-const cacheName=prefix+'6d6ae3d4ee08c359'
-const urls=["app.webmanifest","art/day.svg","art/dune.svg","art/dusk.svg","art/night.svg","art/reef.svg","art/tide.svg","assets/dm-sans-latin-ext-wght-normal-BOFOeGcA.woff2","assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2","assets/es-BnSMT-4V.js","assets/index-BeVt7sxz.css","assets/index-Dy2nvSR3.js","icon-192.png","icon-512.png","index.html","mark.svg"].map(file=>new URL(file,base).href)
-self.addEventListener('install',event=>{
-  event.waitUntil(caches.open(cacheName).then(cache=>cache.addAll(urls)))
+const cacheName=prefix+'e2364391d4ee32aa'
+const urls=["assets/baloo-2-latin-800-normal-BbF3Etk1.woff2","assets/dm-sans-latin-ext-wght-normal-BOFOeGcA.woff2","assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2","assets/index-BgjJKVpg.css","assets/index-CxqEDLtI.js","index.html","mark.svg"].map(file=>new URL(file,base).href)
+self.addEventListener('install',event=>{ self.skipWaiting()
+  event.waitUntil(caches.open(cacheName).then(cache=>cache.addAll(urls.map(url=>new Request(url,{cache:"reload"})))))
 })
 self.addEventListener('activate',event=>{
   event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith(prefix)&&key!==cacheName).map(key=>caches.delete(key)))).then(()=>self.clients.claim()))

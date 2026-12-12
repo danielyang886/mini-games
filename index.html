@@ -1,20 +1,56 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
-  <title>Foldscape — Two-view paper art studio</title>
-  <meta name="description" content="Create a picture that changes as you walk past it. Combine two images, preview your folds in 3D and print a calibrated agamograph with an alignment guide."/>
-  <meta name="theme-color" content="#ffffff"/>
-  <meta property="og:title" content="Foldscape — Two-view paper art studio"/>
-  <meta property="og:type" content="website"/>
-  <meta property="og:description" content="Two pictures. One print. Move to reveal both."/>
-  <meta property="og:image" content="https://danielyang886.github.io/Foldscape/share.jpg"/>
-  <meta name="twitter:card" content="summary_large_image"/>
-  <link rel="apple-touch-icon" href="./icon-192.png"/>
-  <link rel="icon" href="./mark.svg" type="image/svg+xml"/>
-  <link rel="manifest" href="./app.webmanifest"/>
-  <script type="module" crossorigin src="./assets/index-Dy2nvSR3.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BeVt7sxz.css">
-</head>
-<body><div id="root"><noscript>Foldscape needs JavaScript to draw and print your artwork locally.</noscript></div></body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Halfies — Can you cut a perfect 50/50?</title>
+    <meta name="theme-color" content="#fff9ed" />
+    <meta
+      name="description"
+      content="Five wobbly friends. One slice each. How close can you get to 50/50?"
+    />
+    <meta
+      property="og:image"
+      content="https://danielyang886.github.io/Foldscape/halfies.jpg"
+    />
+    <link rel="icon" href="./mark.svg" />
+    <script type="module" crossorigin src="./assets/index-CxqEDLtI.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BgjJKVpg.css">
+  </head>
+  <body>
+    <header>
+      <div class="logo"><img src="./mark.svg" alt="" />Halfies</div>
+      <nav>
+        <button id="lang">EN</button><button id="sound"></button
+        ><button id="help">?</button>
+      </nav>
+    </header>
+    <main>
+      <div id="meter">
+        <b id="round"></b>
+        <div id="dots"></div>
+        <b id="total"></b>
+      </div>
+      <h1 id="title"></h1>
+      <div id="hint"></div>
+      <div id="field">
+        <svg
+          id="board"
+          viewBox="-250 -205 500 410"
+          tabindex="0"
+          role="application"
+          xmlns="http://www.w3.org/2000/svg"
+        ></svg>
+      </div>
+      <div id="actions"></div>
+      <footer><button id="daily"></button><span id="best"></span></footer>
+    </main>
+    <dialog>
+      <form method="dialog">
+        <h2></h2>
+        <p></p>
+        <button class="primary">OK</button>
+      </form>
+    </dialog>
+  </body>
+</html>
