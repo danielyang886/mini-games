@@ -11,7 +11,8 @@ A collection of short browser games for solo play and friendly competition.
 ### Games
 
 - [Halfies](https://danielyang886.github.io/mini-games/games/halfies/) · Cut five shapes in half for up to 500 points. Play daily or share the same challenge with a friend. Scores are unverified.
-- Grid Duel · In preparation. Two players will pick cells simultaneously and score by connecting their tiles. Online rooms are planned.
+- [Grid Duel](https://danielyang886.github.io/mini-games/games/grid-duel/) · Connect tiles over eight rounds against the computer or a friend on one device. After building, run `npm run rooms` for private rooms at http://127.0.0.1:4174/ and `npm run verify:duel` for tests.
+- Flash Echo · In preparation. Repeat a growing sequence of lights.
 
 ### Development
 
@@ -32,7 +33,8 @@ Run `npm test` and `npm run build`. With Chrome and Playwright’s Firefox and W
 ### 游戏
 
 - [Halfies](https://danielyang886.github.io/mini-games/games/halfies/) · 将五个图形对半切开，满分 500 分。可参加每日挑战或分享同一组题目给好友。分享分数未经验证。
-- 格子对决 · 筹备中。两名玩家同时选格，连接己方格子得分。计划支持在线房间。
+- [格子对决](https://danielyang886.github.io/mini-games/games/grid-duel/) · 与电脑或同屏好友下八轮棋，连接格子得分。构建后运行 `npm run rooms`，在 http://127.0.0.1:4174/ 使用私人房间，运行 `npm run verify:duel` 测试。
+- 闪光回声 · 筹备中。复现逐轮加长的灯光序列。
 
 ### 开发
 

@@ -24,7 +24,7 @@ a:hover,a:focus-visible{transform:translateY(-4px);box-shadow:0 10px}
 figure{margin:0;aspect-ratio:1.95;display:grid;place-items:center;border-bottom:3px solid;background:#cbb4ff;position:relative}
 figure small{position:absolute;top:15px;left:16px;background:#fff9ed;border:2px solid;border-radius:99px;padding:4px 12px}
 figure img{width:36%;transform:rotate(-12deg)}
-article figure{background:#85e4cc}
+main a:nth-child(2) figure{background:#85e4cc}article figure{background:#ffd18a}article i:nth-child(n){background:#fff9ed}article i:nth-child(2n){background:#7340ea}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);width:31%;gap:5px;transform:rotate(9deg)}
 i{aspect-ratio:1;border:3px solid;border-radius:25%;background:#fff9ed;box-shadow:0 3px}
 i:nth-child(odd){background:#ff805f}i:nth-child(4n){background:#8856fa}
@@ -44,12 +44,16 @@ footer{padding:36px 0;font-size:13px}
 <figure><small>单人 · 好友挑战</small><img src="./mark.svg" alt=""></figure>
 <section><div><strong>Halfies</strong><p>切五刀，挑战完美对半分。</p></div><b>开玩 ↗</b></section>
 </a>
+<a href="./games/grid-duel/">
+<figure><small>人机 · 同屏双人</small><div class="grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></figure>
+<section><div><strong>格子对决</strong><p>同时落子，连成一片抢分。</p></div><b>开玩 ↗</b></section>
+</a>
 <article>
-<figure><small>双人联机计划</small><div class="grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></figure>
-<section><div><strong>格子对决</strong><p>同时落子，连成一片抢分。</p></div><b>筹备中</b></section>
+<figure><small>记忆挑战</small><div class="grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></figure>
+<section><div><strong>闪光回声</strong><p>记住亮起的顺序，按节奏复现。</p></div><b>筹备中</b></section>
 </article>
 </main>
-<footer>Mini Games <span>01 款可玩</span></footer>
+<footer>Mini Games <span>02 款可玩</span></footer>
 <script type="module">
 if(import.meta.env.PROD && 'serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js')
 </script>

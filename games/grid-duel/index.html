@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>格子对决 · Mini Games</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header><a href="../../">← 小游戏厅</a><button id="help">玩法说明</button></header>
+<main>
+<h1>格子<span>对决</span></h1>
+<nav><button id="solo">人机练习</button><button id="pair">同屏双人</button><button hidden id="online">好友房间</button></nav>
+<input hidden readonly aria-label="邀请链接，选中复制">
+<section><div class="p1">● <span></span> <b></b></div><strong></strong><div class="p2">◆ <span></span> <b></b></div></section>
+<div id="board" aria-label="棋盘"></div>
+<p role="status"></p>
+<button id="lock">锁定落子</button>
+<footer>横竖每连一边 +1 分 · 撞格变成 ✕</footer>
+</main>
+<dialog><h2>八轮抢分</h2>每轮各选一个空格，锁定后同时揭晓。选中同一格会留下障碍。己方每对上下或左右相邻的棋子得 1 分，斜角不计。八轮后分高者胜。<br><br>点选后可修改，也可用方向键移动焦点、空格选格，再用 Tab 切到锁定按钮。电脑在每轮开始时选好位置。同屏时请另一位玩家先移开视线，交接后再选格。切换模式会开始新局。<form method="dialog"><button>知道了</button></form></dialog>
+<script type="module" src="./main.js"></script>
+</body></html>

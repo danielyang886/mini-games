@@ -1,0 +1,35 @@
+*{box-sizing:border-box}
+body{--ink:#29203e;--purple:#7241d9;--orange:#ff8866;color:var(--ink);background:radial-gradient(#eadfc9 1px,transparent 1px) center/21px 21px,#fff9ed;margin:auto;width:min(92%,740px);font:700 16px system-ui,sans-serif;text-align:center}
+header,nav,section,section div{display:flex;align-items:center;justify-content:space-between}
+header{padding:12px 0;border-bottom:2px solid}
+button,a{cursor:pointer;color:inherit;font:inherit;background:none;border:none;text-decoration:none;padding:6px}
+main{width:min(100%,max(290px,52svh),460px);margin:auto}
+h1{font-size:clamp(30px,5svh,48px);margin:1.5svh 0;letter-spacing:.06em;transform:rotate(-3deg)}
+h1 span{color:var(--purple)}
+nav{background:#eee6da;border-radius:25px;padding:4px;font-size:14px}
+nav button{flex:1;border-radius:24px;white-space:nowrap}
+[aria-pressed=true],#lock,form button{background:var(--ink);color:white}
+section{margin:14px 0;font-size:14px}
+section div{width:35%;padding:4px 8px;border-radius:12px;border:2px solid var(--ink);box-shadow:0 3px var(--ink)}
+b{font-size:23px}
+.p1{color:white;background:var(--purple)}
+.p2{background:var(--orange)}
+#board{display:grid;grid-template-columns:repeat(5,1fr);gap:1.4%;aspect-ratio:1;background:#85e4cc;padding:2.5%;border:3px solid;border-radius:6%;box-shadow:0 5px}
+#board button{padding:0;background:#fffdf6;border:2px solid var(--ink);border-radius:23%;box-shadow:0 2px var(--ink);font-size:clamp(20px,4svh,34px);line-height:1;opacity:1}
+#board .p1{background:var(--purple)}
+#board .p2{background:var(--orange)}
+#board .p3{background:#c7bfae}
+#board .pick{outline:3px dashed var(--ink);outline-offset:-7px}
+#board .fresh{animation:pop .28s ease-out;box-shadow:inset 0 0 0 3px white,0 2px var(--ink)}
+@keyframes pop{50%{transform:scale(1.09) rotate(5deg)}}
+button:disabled{cursor:default}
+button:focus-visible,#board button:focus-visible{outline:3px solid #1372ea;outline-offset:1px}
+p{margin:16px 0 10px;font-size:14px}
+#lock,form button{width:100%;border-radius:16px;padding:12px;box-shadow:0 4px #a28bbd}
+#lock:disabled{background:#746e80}
+footer{font-size:13px;margin:14px 0}
+dialog{max-width:min(90%,380px);border:3px solid;border-radius:22px;background:#fff9ed;color:inherit;line-height:1.7;text-align:left}
+dialog::backdrop{background:#29203e99}
+form,input{margin-top:12px}
+input{width:100%;padding:8px}
+@media(max-height:630px){header{padding:0}h1{font-size:24px;margin:3px}section{margin:7px 0 10px}p{margin:10px 0 5px}#lock{padding:8px}}
