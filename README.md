@@ -4,9 +4,11 @@
 
 ## Halfies
 
-[Play now](https://danielyang886.github.io/Foldscape/) · [Original Foldscape studio archive](https://github.com/danielyang886/Foldscape/releases/tag/v1.0.0)
+**[Play Halfies](https://danielyang886.github.io/Foldscape/)** · [Release 2.0.0](https://github.com/danielyang886/Foldscape/releases/tag/v2.0.0) · [Original Foldscape studio archive](https://github.com/danielyang886/Foldscape/releases/tag/v1.0.0)
 
-![Halfies game screen](public/halfies.jpg)
+Can you split five shapes exactly in half? Aim for 500 points, then send the same challenge to a friend.
+
+[![Play Halfies](public/halfies.jpg)](https://danielyang886.github.io/Foldscape/)
 
 ### How to play
 
@@ -26,9 +28,11 @@ Use Node.js 24. Run `npm ci` and `npm run dev`. Run `npm test` and `npm run buil
 
 ## Halfies
 
-[立即游玩](https://danielyang886.github.io/Foldscape/) · [原版 Foldscape 工作室存档](https://github.com/danielyang886/Foldscape/releases/tag/v1.0.0)
+**[立即游玩 Halfies](https://danielyang886.github.io/Foldscape/)** · [2.0.0 发行版](https://github.com/danielyang886/Foldscape/releases/tag/v2.0.0) · [原版 Foldscape 工作室存档](https://github.com/danielyang886/Foldscape/releases/tag/v1.0.0)
 
-![Halfies 游戏画面](public/halfies.jpg)
+你能把五个团子都切成正好相等的两半吗？试着拿满 500 分，再把同一组题发给朋友。
+
+[![点击游玩 Halfies](public/halfies.jpg)](https://danielyang886.github.io/Foldscape/)
 
 ### 玩法
 
