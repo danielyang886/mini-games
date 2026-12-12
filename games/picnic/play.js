@@ -1,4 +1,5 @@
 import { grid, shuffle, duo, say } from "../arcade.js";
+import { t, onLanguage } from "../language.js";
 const food = Array.from("🍒🥨🍐🍩🍇🥝🍓🥐");
 const deck = shuffle([...food, ...food]),
   points = [0, 0];
@@ -13,7 +14,7 @@ function cover(i) {
   b.style.background =
     "repeating-linear-gradient(45deg,#ff966f 0 10px,#ffa880 10px 20px)";
   b.disabled = false;
-  b.setAttribute("aria-label", "翻牌 " + (i + 1));
+  b.setAttribute("aria-label", t("翻牌 ", "Flip card ") + (i + 1));
 }
 function open(i) {
   if (locked) return;
@@ -61,9 +62,24 @@ function render() {
           " : " +
           b
       : (done ? "野餐齐了！" : a + " / 8 对") + " · " + tries + " 次",
+    duo()
+      ? (done
+          ? a === b
+            ? "Tie"
+            : "P" + (a > b ? 1 : 2) + " wins!"
+          : "P" + (turn + 1) + " flip") +
+          " · " +
+          a +
+          " : " +
+          b
+      : (done ? "Picnic complete!" : a + " / 8 pairs") + " · Tries " + tries,
   );
 }
-cards.forEach((_, i) => cover(i));
+onLanguage(() =>
+  cards.forEach((b, i) => {
+    if (!b.disabled) cover(i);
+  }),
+);
 render();
 import { controls } from "../arcade.js";
-controls("方向键移动 · 回车翻牌", {}, cards, 4);
+controls(["方向键移动 · 回车翻牌", "Arrows Move · Enter Flip"], {}, cards, 4);

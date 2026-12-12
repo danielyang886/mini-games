@@ -8,6 +8,7 @@ try {
   const p = await browser.newPage({
     viewport: { width: 1280, height: 800 },
     hasTouch: true,
+    locale: "zh-CN",
   });
   const errors = [];
   p.on("pageerror", (e) => errors.push(e.message));
@@ -39,7 +40,12 @@ try {
   await p.addScriptTag({
     type: "module",
     content:
-      code.replaceAll("requestAnimationFrame(frame)", "void 0") +
+      code
+        .replace(
+          /^import .*language.js.*$/m,
+          "const t=zh=>zh,onLanguage=fn=>fn();",
+        )
+        .replaceAll("requestAnimationFrame(frame)", "void 0") +
       `
 muted=true
 window.runVault=(i)=>{

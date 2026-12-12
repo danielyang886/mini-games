@@ -10,7 +10,7 @@
       }
       body {
         margin: auto;
-        width: min(1100px, 95vw, 145vh);
+        width: min(1100px, 95vw, 130vh);
         background:
           radial-gradient(ellipse at top, #192934, transparent 75%), #060a10;
         color: #ecf6fa;
@@ -154,6 +154,9 @@
           font-size: 19px;
         }
       }
+    html:lang(en) h1 small{display:none}
+      article>div{flex:1 1 60%}
+      @media(max-width:600px){header{gap:4px}header button,header a{font-size:11px;padding:5px}h1{font-size:17px;letter-spacing:0}#maps{gap:4px}#maps button{padding:6px 4px;font-size:11px}}
     </style>
   </head>
   <body>

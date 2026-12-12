@@ -8,6 +8,7 @@ import {
   say,
   record,
 } from "../arcade.js";
+import { show, t, onLanguage } from "../language.js";
 const off = new Set(),
   history = [];
 function flip(i) {
@@ -33,6 +34,8 @@ const hint = button(bar, "提示", () => {
   cells[i].style.outline = "4px solid #ff805f";
   cells[i].style.outlineOffset = "-5px";
 });
+show(undo, "撤销", "Undo");
+show(hint, "提示", "Hint");
 function move(i) {
   flip(i);
   solution.delete(i) || solution.add(i);
@@ -44,7 +47,10 @@ function render() {
     b.style.background = off.has(i) ? "#453968" : "#ffdf83";
     b.style.color = off.has(i) ? "#aca3cc" : "#543558";
     b.textContent = off.has(i) ? "·" : "✦";
-    b.setAttribute("aria-label", i + 1 + (off.has(i) ? " 暗" : " 亮"));
+    b.setAttribute(
+      "aria-label",
+      i + 1 + (off.has(i) ? t(" 暗", " off") : t(" 亮", " on")),
+    );
   });
   undo.disabled = !history.length || !off.size;
   hint.disabled = !off.size;
@@ -53,13 +59,19 @@ function render() {
       " · " +
       history.length +
       " 步",
+    (off.size ? 25 - off.size + " / 25 stars" : "All lit!") +
+      " · Moves " +
+      history.length,
   );
   if (!off.size) record(history.length);
 }
-render();
+onLanguage(render);
 import { controls } from "../arcade.js";
 controls(
-  "方向键移动 · 回车翻转 · H 提示 · Z 撤销",
+  [
+    "方向键移动 · 回车翻转 · H 提示 · Z 撤销",
+    "Arrows Move · Enter Flip · H Hint · Z Undo",
+  ],
   { KeyH: hint, KeyZ: undo },
   cells,
   5,

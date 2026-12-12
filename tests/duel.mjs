@@ -6,8 +6,8 @@ const base='http://127.0.0.1:'+server.address().port+'/'
 const a=await chromium.launch({channel:'chrome'})
 const b=await firefox.launch()
 try{
-  const p=await a.newPage({viewport:{width:320,height:568},hasTouch:true})
-  const q=await b.newPage()
+  const p=await a.newPage({locale:"zh-CN",viewport:{width:320,height:568},hasTouch:true})
+  const q=await b.newPage({locale:"en-US"})
   for(const page of [p,q])page.setDefaultTimeout(6500)
   await p.goto(process.env.SITE||base)
   await p.click('a[href="./games/grid-duel/"]')
@@ -48,7 +48,9 @@ try{
     await q.click('#lock')
     for(const page of [p,q])await page.waitForSelector('#board button.p1:nth-child('+(i+1)+')')
   }
-  for(const page of [p,q])await page.click('#lock:text("再来一局")')
-  for(const page of [p,q])await page.waitForSelector('strong:text("第 1/8 轮")')
+  await p.click('#lock:text("再来一局")')
+  await q.click('#lock:text("Rematch")')
+  await p.waitForSelector('strong:text("第 1/8 轮")')
+  await q.waitForSelector('strong:text("Round 1/8")')
   console.log('练习、同屏、房间及重赛通过')
 }finally{await a.close();await b.close();server.close()}

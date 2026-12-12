@@ -51,7 +51,7 @@ arcade((c, score, end) => {
       }
       if (w < 5) {
         paint();
-        end("楼层滑落");
+        end("楼层滑落", "Missed the tower");
         return;
       }
       score(floors.length);
@@ -59,9 +59,17 @@ arcade((c, score, end) => {
         w = Math.min(180, w + 30);
         x = Math.min(400 - w, Math.max(0, x - 15));
         streak = 0;
-        say("加宽！ · " + floors.length + " 层");
+        say(
+          "加宽！ · " + floors.length + " 层",
+          "Wider! · Floor " + floors.length,
+        );
       } else
-        say((streak ? "完美 × " + streak + " · " : "") + floors.length + " 层");
+        say(
+          (streak ? "完美 × " + streak + " · " : "") + floors.length + " 层",
+          (streak ? "Perfect × " + streak + " · " : "") +
+            "Floor " +
+            floors.length,
+        );
       floors.push([x, w]);
       speed = Math.min(360, speed + 8 + draw(12));
       dir = draw(2) ? 1 : -1;

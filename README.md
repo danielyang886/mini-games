@@ -6,7 +6,7 @@
 
 ## [🎮 Open the Arcade →](https://danielyang886.github.io/mini-games/)
 
-A collection of short browser games for solo play and friendly competition.
+A collection of short browser games for solo play and friendly competition. Switch between English and Simplified Chinese in the header. Your browser remembers the choice across all games.
 
 ### Games
 
@@ -24,7 +24,7 @@ A collection of short browser games for solo play and friendly competition.
 
 Use Node.js 24. Run `npm ci` and `npm run dev`. The lobby lives in `index.html`, each game in `games/<slug>/`, and shared static assets in `public/`.
 
-Run `npm test` and `npm run build`. With Chrome and Playwright’s Firefox and WebKit installed, run `npm run verify:browser` and `npm run verify:mobile`. Publish the contents of `dist/` to `gh-pages`.
+Run `npm test` and `npm run build`. With Chrome and Playwright’s Firefox and WebKit installed, run `npm run verify:browser`, `npm run verify:mobile` and `npm run verify:languages`. Publish the contents of `dist/` to `gh-pages`.
 
 ---
 
@@ -34,7 +34,7 @@ Run `npm test` and `npm run build`. With Chrome and Playwright’s Firefox and W
 
 ## [🎮 进入游戏大厅 →](https://danielyang886.github.io/mini-games/)
 
-在浏览器里玩一局小游戏，独自挑战或与好友比拼。
+在浏览器里玩一局小游戏，独自挑战或与好友比拼。可在页顶切换简体中文和英文，浏览器会为大厅和所有游戏记住选择。
 
 ### 游戏
 
@@ -52,4 +52,4 @@ Run `npm test` and `npm run build`. With Chrome and Playwright’s Firefox and W
 
 使用 Node.js 24，运行 `npm ci` 和 `npm run dev`。大厅入口为 `index.html`，每款游戏位于 `games/<slug>/`，共享静态资源位于 `public/`。
 
-运行 `npm test` 和 `npm run build`。安装 Chrome 及 Playwright 的 Firefox 和 WebKit 后，运行 `npm run verify:browser` 和 `npm run verify:mobile`。将 `dist/` 的内容发布到 `gh-pages`。
+运行 `npm test` 和 `npm run build`。安装 Chrome 及 Playwright 的 Firefox 和 WebKit 后，运行 `npm run verify:browser`、`npm run verify:mobile` 和 `npm run verify:languages`。将 `dist/` 的内容发布到 `gh-pages`。

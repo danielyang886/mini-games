@@ -1,3 +1,4 @@
+import { t, onLanguage } from "../language.js";
 const $ = (s) => document.querySelector(s),
   c = $("canvas").getContext("2d");
 c.scale(2, 2);
@@ -91,10 +92,18 @@ function reset() {
   keys.clear();
   stick = [0, 0];
   $("#pad i").style.transform = "";
+  drawMaps();
+  hud();
+}
+function drawMaps() {
   $("#maps").innerHTML = "";
   maps.forEach(([name], i) => {
     const button = document.createElement("button");
-    button.textContent = "0" + (i + 1) + " " + name;
+    button.textContent =
+      "0" +
+      (i + 1) +
+      " " +
+      t(name, ["Accomplice", "Undertow", "Triple Lock", "Rewind"][i]);
     button.className = i === level ? "on" : "";
     button.onclick = () => {
       if (i !== level) {
@@ -105,7 +114,6 @@ function reset() {
     };
     $("#maps").append(button);
   });
-  hud();
 }
 function hud() {
   const n = tracks.length,
@@ -113,49 +121,89 @@ function hud() {
     next = gates[n],
     record = best();
   const hint = next
-    ? "站上 " + "ABC"[n] + " 圆盘，按 E 留影"
-    : "穿过绿门，取回金色核心";
+    ? t("站上 ", "Stand on pad ") +
+      "ABC"[n] +
+      t(" 圆盘，按 E 留影", " and press E to record")
+    : t(
+        "穿过绿门，取回金色核心",
+        "Pass the green gates and take the gold core",
+      );
   const detail =
     level === 3
-      ? "取芯后回声从留影点倒放。先在 A 等约 4 秒、B 等约 2 秒再留影。"
+      ? t(
+          "取芯后回声从留影点倒放。先在 A 等约 4 秒、B 等约 2 秒再留影。",
+          "The core reverses your echoes. Wait 4s on A and 2s on B before recording.",
+        )
       : next
-        ? "留影会重走你的路线，并在终点停到第 12 秒。"
-        : "碰到核心后，沿原路返回左侧撤离区。";
+        ? t(
+            "留影会重走你的路线，并在终点停到第 12 秒。",
+            "Your echo follows your path, then holds its position until the loop ends.",
+          )
+        : t(
+            "碰到核心后，沿原路返回左侧撤离区。",
+            "Grab the core and retrace your steps to the exit on the left.",
+          );
   let [title, desc, label] = {
     ready: [
       hint,
-      detail + (record ? "　纪录 " + record + " 秒" : ""),
-      "开始行动",
+      detail +
+        (record ? t("　纪录 ", " \u00b7 Best ") + record + t(" 秒", "s") : ""),
+      t("开始行动", "Start"),
     ],
     run: [
-      loot ? "携带核心 · 返回左侧撤离区" : hint,
+      loot
+        ? t(
+            "携带核心 · 返回左侧撤离区",
+            "Core secured \u00b7 Return to the left exit",
+          )
+        : hint,
       level && level !== 3
-        ? "移动时按空格冲过红线。冲刺只在白色尾迹亮起时有效。"
+        ? t(
+            "移动时按空格冲过红线。冲刺只在白色尾迹亮起时有效。",
+            "Press Space while moving to dash through red beams. The white trail marks your dash.",
+          )
         : detail,
-      next ? "留影 E" : "暂停",
+      next ? t("留影 E", "Record E") : t("暂停", "Pause"),
     ],
-    paused: ["时间冻结", "继续后从当前帧恢复。", "继续"],
-    hit: ["触碰红线", "已保留之前的回声。靠近红线再冲刺。", "重试本轮"],
+    paused: [
+      t("时间冻结", "Time frozen"),
+      t("继续后从当前帧恢复。", "Resume right where you left off."),
+      t("继续", "Resume"),
+    ],
+    hit: [
+      t("触碰红线", "Beam contact"),
+      t(
+        "已保留之前的回声。靠近红线再冲刺。",
+        "Echoes saved. Get closer to the beam before dashing.",
+      ),
+      t("重试本轮", "Retry loop"),
+    ],
     timeout: [
-      "循环结束",
-      "已保留之前的回声。按 E 可提前结束并留下回声。",
-      "重试本轮",
+      t("循环结束", "Time is up"),
+      t(
+        "已保留之前的回声。按 E 可提前结束并留下回声。",
+        "Echoes saved. Press E on a pad to record before time runs out.",
+      ),
+      t("重试本轮", "Retry loop"),
     ],
     win: [
-      "撤离成功　" + (tick / 60).toFixed(2) + " 秒",
-      "调用 " +
+      t("撤离成功　", "Escaped in ") + (tick / 60).toFixed(2) + t(" 秒", "s"),
+      t("调用 ", "Echoes used \u00b7 ") +
         n +
-        " 道回声 · 本关最快撤离 " +
+        t(" 道回声 · 本关最快撤离 ", " \u00b7 Vault best ") +
         (best() || (tick / 60).toFixed(2)) +
-        " 秒",
-      level === maps.length - 1 ? "再次行动" : "下一座金库",
+        t(" 秒", "s"),
+      level === maps.length - 1
+        ? t("再次行动", "Play again")
+        : t("下一座金库", "Next vault"),
     ],
   }[state];
   $("strong").textContent = title;
   $("p").textContent = desc;
   $("#action").textContent = label;
-  $("#count").textContent = "回声 " + n + " / " + gates.length;
-  $("#pause").textContent = state === "paused" ? "继续" : "暂停";
+  $("#count").textContent = t("回声 ", "Echoes ") + n + " / " + gates.length;
+  $("#pause").textContent =
+    state === "paused" ? t("继续", "Resume") : t("暂停", "Pause");
 }
 function finish(s) {
   state = s;
@@ -172,7 +220,9 @@ function action() {
     const [, , a, b] = maps[level][1][tracks.length];
     if (!near(hero, a, b, 32)) {
       $("strong").textContent =
-        "请先站上 " + "ABC"[tracks.length] + " 圆盘再留影";
+        t("请先站上 ", "Move to pad ") +
+        "ABC"[tracks.length] +
+        t(" 圆盘再留影", " before recording");
       return;
     }
     path.hold = hold;
@@ -206,7 +256,7 @@ $("#undo").onclick = () => {
 };
 $("#sound").onclick = () => {
   muted = !muted;
-  $("#sound").textContent = "声音 · " + (muted ? "关" : "开");
+  soundLabel();
   tone(600);
 };
 const movement = [
@@ -364,7 +414,7 @@ function trail(p, t, color, width) {
   c.stroke();
 }
 function draw(ms) {
-  const t = ms / 1000,
+  const seconds = ms / 1000,
     [, gates, beams] = maps[level];
   box(0, 0, 1000, 480, "#080f17");
   for (let x = 20; x < 980; x += 40)
@@ -391,8 +441,8 @@ function draw(ms) {
   light(90, 240, mint, 120);
   ring(90, 240, 46, mint);
   for (let i = 0; i < 8; i++)
-    ring(90, 240, 51, mint, 4, i * 0.785 + t, i * 0.785 + t + 0.3);
-  label("撤离", 90, 311, mint, 18);
+    ring(90, 240, 51, mint, 4, i * 0.785 + seconds, i * 0.785 + seconds + 0.3);
+  label(t("撤离", "EXIT"), 90, 311, mint, 18);
   gates.forEach(([x, y, a, b], i) => {
     const color = open[i] ? mint : "#fc886c",
       letter = "ABC"[i];
@@ -446,8 +496,8 @@ function draw(ms) {
   }
   if (!loot) {
     light(913, 240, gold, 130);
-    label("核心", 913, 303, gold, 18);
-    ring(913, 240, 34, gold, 2, t, t + 4.8);
+    label(t("核心", "CORE"), 913, 303, gold, 18);
+    ring(913, 240, 34, gold, 2, seconds, seconds + 4.8);
     c.save();
     c.translate(913, 240);
     c.rotate(Math.PI / 4);
@@ -489,7 +539,7 @@ function draw(ms) {
     -1.57,
     -1.57 + 6.28 * (1 - cool / 65),
   );
-  if (state === "ready") label("你", x, y - 29, white);
+  if (state === "ready") label(t("你", "YOU"), x, y - 29, white);
   box(20, 476, 960 * (1 - tick / steps), 4, tick > 540 ? red : mint);
   $("time").textContent = ((steps - tick) / 60).toFixed(2).padStart(5, "0");
   if (!["ready", "run"].includes(state)) {
@@ -515,5 +565,16 @@ function frame(now) {
   draw(now);
   requestAnimationFrame(frame);
 }
+function soundLabel() {
+  $("#sound").textContent = t(
+    muted ? "声音 · 关" : "声音 · 开",
+    muted ? "Sound · Off" : "Sound · On",
+  );
+}
 reset();
+onLanguage(() => {
+  drawMaps();
+  hud();
+  soundLabel();
+});
 requestAnimationFrame(frame);

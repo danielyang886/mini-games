@@ -63,6 +63,17 @@ function render() {
       a +
       " : " +
       b,
+    (end
+      ? a === b
+        ? "Tie"
+        : "P" + (a > b ? 1 : 2) + " wins!"
+      : ai
+        ? "CPU choosing"
+        : "P" + turn + " pick a color") +
+      " · " +
+      a +
+      " : " +
+      b,
   );
   let best = -1,
     next;
@@ -82,6 +93,6 @@ function render() {
 render();
 import { controls } from "../arcade.js";
 controls(
-  "数字键 1–6 从左到右选色",
+  ["数字键 1–6 从左到右选色", "1–6 Pick a color from left to right"],
   Object.fromEntries(choices.map((b, i) => ["Digit" + (i + 1), b])),
 );

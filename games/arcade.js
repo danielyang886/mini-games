@@ -1,8 +1,9 @@
 import "./arcade.css";
+import { t, show, onLanguage } from "./language.js";
 export const $ = (s) => document.querySelector(s),
   board = $("main"),
   bar = $("aside");
-export const say = (s) => ($("#status").textContent = s);
+export const say = (zh, en) => show($("#status"), zh, en);
 export const duo = () => $("select")?.selectedIndex === 1;
 const url = new URL(location.href);
 let seed =
@@ -56,9 +57,9 @@ if (mode) {
 $("#share").onclick = async () => {
   try {
     await navigator.clipboard.writeText(location.href);
-    $("#share").textContent = "链接已复制";
+    show($("#share"), "链接已复制", "Copied");
   } catch {
-    prompt("复制同局链接", location.href);
+    prompt(t("复制同局链接", "Copy round link"), location.href);
   }
 };
 export function record(score) {
@@ -72,7 +73,7 @@ export function record(score) {
       (!old || (key.includes("starlit") ? score < old : score > old))
     )
       localStorage.setItem(key, (old = score));
-    el.textContent = "最佳 " + (old || "—");
+    show(el, "最佳 " + (old || "—"), "Best " + (old || "—"));
   } catch {
     el.hidden = true;
   }
@@ -86,7 +87,12 @@ export function arcade(start) {
   board.append(canvas);
   board.tabIndex = 0;
   board.setAttribute("role", "button");
-  board.setAttribute("aria-label", "点击开始或操作");
+  onLanguage(() =>
+    board.setAttribute(
+      "aria-label",
+      t("点击开始或操作", "Tap to start or play"),
+    ),
+  );
   let active = false,
     last,
     score = 0;
@@ -94,13 +100,13 @@ export function arcade(start) {
     ctx,
     (s) => {
       score = s;
-      say("得分 " + s);
+      say("得分 " + s, "Score " + s);
     },
-    (msg) => {
+    (msg, en) => {
       active = false;
       record(score);
-      say(msg + " · " + score + " 分");
-      overlay("再玩一次 ↻");
+      say(msg + " · " + score + " 分", en + " · Score " + score);
+      overlay(t("再玩一次 ↻", "Play again ↻"));
     },
   );
   function overlay(text) {
@@ -111,8 +117,15 @@ export function arcade(start) {
     ctx.textAlign = "center";
     ctx.fillText(text, 200, 207);
   }
-  action.paint();
-  overlay("点击开始");
+  onLanguage(() => {
+    if (active) return;
+    action.paint();
+    overlay(
+      last === undefined
+        ? t("点击开始", "Tap to start")
+        : t("再玩一次 ↻", "Play again ↻"),
+    );
+  });
   function loop(now) {
     if (!active) return;
     const dt = Math.min(0.05, (now - last) / 1000);
@@ -126,7 +139,7 @@ export function arcade(start) {
     if (active) return action.move();
     active = true;
     last = performance.now();
-    say("得分 0");
+    say("得分 0", "Score 0");
     requestAnimationFrame(loop);
   };
   document.onkeydown = (e) => {
@@ -140,9 +153,9 @@ export function arcade(start) {
 const keys = document.createElement("div");
 keys.className = "keys";
 $("nav").before(keys);
-keys.textContent = "空格 开始 / 操作 · R 重玩";
+show(keys, "空格 开始 / 操作 · R 重玩", "Space Start / Play · R Replay");
 export function controls(label, shortcuts = {}, cells = [], n = 0) {
-  keys.textContent = label + " · R 重玩";
+  show(keys, label[0] + " · R 重玩", label[1] + " · R Replay");
   let index = 0;
   cells.forEach((b, i) => (b.onfocus = () => (index = i)));
   document.addEventListener("keydown", (e) => {

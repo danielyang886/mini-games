@@ -1,4 +1,5 @@
 import "./style.css";
+import { language, choose, onLanguage } from "../../language.js";
 import { area, clip, shape } from "./math.js";
 const $ = (s) => document.querySelector(s),
   board = $("#board"),
@@ -14,10 +15,8 @@ const save = (k, v) => {
     localStorage.setItem("halfies." + k, v);
   } catch {}
 };
-const langs = ["EN", "简", "PT"];
-let lang = Number(
-  get("lang") ?? ({ zh: 1, pt: 2 }[navigator.language.slice(0, 2)] || 0),
-);
+
+let lang = language === "zh" ? 1 : 0;
 const t = (...a) => a[lang];
 const ink = "#29203e";
 const icon = (d) =>
@@ -140,7 +139,19 @@ function draw() {
   }
 }
 function controls() {
-  $("#lang").textContent = langs[lang];
+  $("#lang").textContent = lang === 0 ? "中文" : "EN";
+  document.title = t(
+    "Halfies — Can you cut a perfect 50/50?",
+    "Halfies · 挑战完美对半分",
+    "Halfies — Corte ao meio",
+  );
+  $('meta[name="description"]').content = t(
+    "Split five shapes as close to 50/50 as possible.",
+    "用五刀挑战完美对半分。",
+    "Divida cinco formas ao meio.",
+  );
+  $(".logo").ariaLabel = t("Back to arcade", "返回大厅", "Voltar aos jogos");
+  $("dialog button").textContent = t("OK", "知道了", "OK");
   document.documentElement.lang = ["en", "zh-CN", "pt-BR"][lang];
   $("#lang").ariaLabel = t("Language", "语言", "Idioma");
   $("#help").ariaLabel = t("How to play", "玩法", "Como jogar");
@@ -496,8 +507,11 @@ board.onkeydown = (e) => {
   }
 };
 $("#lang").onclick = () => {
-  lang = (lang + 1) % 3;
-  save("lang", lang);
+  choose(lang === 0 ? "zh" : "en");
+};
+$("#portuguese").onclick = () => {
+  save("lang", 2);
+  lang = 2;
   render();
 };
 $("#sound").onclick = () => {
@@ -531,6 +545,10 @@ $("#help").onclick = () => {
 };
 $("#hint").setAttribute("aria-live", "polite");
 poly = shape(seed, 0);
-render();
 if (import.meta.env.PROD && "serviceWorker" in navigator)
   navigator.serviceWorker.register("../../sw.js").catch(() => {});
+
+onLanguage(() => {
+  lang = get("lang") === "2" ? 2 : language === "zh" ? 1 : 0;
+  render();
+});

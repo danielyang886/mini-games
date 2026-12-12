@@ -11,7 +11,8 @@
     "build": "vite build && node tools/offline.mjs",
     "preview": "vite preview",
     "verify:browser": "node tests/browser.mjs",
-    "verify:mobile": "node tests/mobile.mjs"
+    "verify:mobile": "node tests/mobile.mjs",
+    "verify:languages": "node tests/languages.mjs"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.2.5",

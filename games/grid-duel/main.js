@@ -1,3 +1,4 @@
+import { t, onLanguage } from "../language.js";
 import {start, resolveRound} from './rules.js'
 
 const $ = s => document.querySelector(s)
@@ -42,10 +43,10 @@ function begin(next){
 }
 function render(){
   const net=mode==='online', end=state.round===8
-  const names=mode==='solo'?['你','电脑']:['紫方','橙方']
+  const names=mode==='solo'?[t('你', "You"),t('电脑', "CPU")]:[t('紫方', "Purple"),t('橙方', "Orange")]
   const turn=mode==='pair' && first!==null?1:seat
   const waiting=net && (!state.ready || state.locked || state.agreed)
-  $('strong').textContent='第 '+Math.min(8,state.round+1)+'/8 轮'
+  $('strong').textContent=t('第 ', "Round ")+Math.min(8,state.round+1)+t('/8 轮', "/8")
   document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.id===mode))
   names.forEach((name,i)=>{
     $('section .p'+(i+1)+' span').textContent=name
@@ -57,15 +58,15 @@ function render(){
     const selected=pick===i
     el.className='p'+(selected?turn+1:owner)+(selected?' pick':last.includes(i)?' fresh':'')
     el.textContent=icons[selected?turn+1:owner]
-    el.setAttribute('aria-label',String.fromCharCode(65+i%5)+(1+Math.floor(i/5))+' '+(selected?'已选择':['空格',...names,'障碍'][owner]))
+    el.setAttribute('aria-label',String.fromCharCode(65+i%5)+(1+Math.floor(i/5))+' '+(selected?t('已选择', "Selected"):[t('空格', "Empty"),...names,t('障碍', "Blocked")][owner]))
   })
   const diff=state.scores[0]-state.scores[1]
-  const result=diff===0?'平局':names[diff>0?0:1]+'获胜！'
-  status.textContent=end?result+(state.agreed?' · 等待对方再来一局':''):
-    passing?'请把设备交给橙方':net&&!state.ready?'复制上方链接邀请好友':state.locked?'已锁定，等待对手':
-    (net?'你是':'')+names[turn]+(pick===null?' · 请选择空格':' · 可改选，确认后锁定')
+  const result=diff===0?t('平局', "Tie"):names[diff>0?0:1]+t('获胜！',diff>0&&mode==='solo'?' win!':' wins!')
+  status.textContent=end?result+(state.agreed?t(' · 等待对方再来一局', " \u00b7 Waiting for rematch"):''):
+    passing?t('请把设备交给橙方', "Pass the device to Orange"):net&&!state.ready?t('复制上方链接邀请好友', "Copy the link above to invite a friend"):state.locked?t('已锁定，等待对手', "Locked in. Waiting for opponent"):
+    (net?t('你是', "You are "):'')+names[turn]+(pick===null?t(' · 请选择空格', " \u00b7 Pick an empty cell"):t(' · 可改选，确认后锁定', " \u00b7 Change your pick or lock in"))
   lock.disabled=busy||waiting||(!passing&&!end&&pick===null)
-  lock.textContent=end?'再来一局':passing?'我是橙方，开始选格':state.locked?'已锁定':'锁定落子'
+  lock.textContent=end?t('再来一局', "Rematch"):passing?t('我是橙方，开始选格', "Orange ready"):state.locked?t('已锁定', "Locked"):t('锁定落子', "Lock in")
 }
 lock.onclick=()=>{
   if(mode==='online') return sync(state.round===8?'again':'move')
@@ -86,6 +87,7 @@ for(const id of ['solo','pair']) $('#'+id).onclick=()=>{
   begin(id)
 }
 begin('solo')
+onLanguage(render)
 
 let timer, request=0
 async function sync(action){
@@ -100,7 +102,7 @@ async function sync(action){
     const data=await res.json()
     if(current!==epoch||serial!==request)return
     if(data.error){
-      status.textContent=data.error
+      status.textContent=t(data.error,({'房间已满':'Room limit reached','房间已失效，请重新建房':'Room expired. Create a new one.','房间已有两位玩家':'Room already has two players','轮次已变更':'Round changed','落子无效':'Invalid move'})[data.error] || 'Room error')
       if(data.fatal)return
       pick=null
     }else{
@@ -118,7 +120,7 @@ async function sync(action){
     render()
   }catch{
     if(current!==epoch||serial!==request)return
-    status.textContent='连接中断，正在重试…'
+    status.textContent=t('连接中断，正在重试…', "Reconnecting\u2026")
     busy=false
   }
   if(current===epoch)timer=setTimeout(()=>{if(current===epoch&&!busy)sync(!room?'create':state.game==null?'join':'poll')},950)

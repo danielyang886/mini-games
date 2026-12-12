@@ -65,7 +65,7 @@ arcade((c, score, end) => {
       if (g.lane === lane && Math.abs(angle - g.at) * radii[lane] < 26) {
         if (!g.star) {
           paint();
-          end("撞上陨石");
+          end("撞上陨石","Collision");
           return;
         }
         total += 2;

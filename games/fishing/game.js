@@ -1,3 +1,4 @@
+import {show,t} from "../language.js"
 import { fishingRound, catchWeight } from './rules.js'
 
 const $ = selector => document.querySelector(selector)
@@ -23,10 +24,10 @@ function reset(value) {
     item.textContent = '—'
     return item
   }))
-  $('#score').textContent = '0 克'
-  $('#turn').textContent = '第 1 / 5 竿'
-  message.textContent = target === null ? '准备好了吗？' : '好友成绩（自报）' + target + ' 克'
-  play.textContent = '抛竿'
+  show($('#score'), '0 克', '0 g')
+  show($('#turn'), '第 1 / 5 竿', 'Cast 1 / 5')
+  show(message, target === null ? '准备好了吗？' : '好友成绩（自报）' + target + ' 克', target===null?'Ready?':'Friend (self-reported) · '+target+' g')
+  show(play, '抛竿', 'Cast')
   share.hidden = true
 }
 
@@ -43,19 +44,22 @@ function settle(elapsed) {
   slot.textContent = grams
   slot.className = grams ? 'hit' : 'miss'
   lake.className = grams ? 'caught' : ''
-  $('#score').textContent = total + ' 克'
+  show($('#score'), total + ' 克', total+' g')
   const result = grams ? '钓到 ' + grams + ' 克！' : elapsed < cast.biteMs ? '提早了！' : '鱼跑了！'
-  message.textContent = result
+  const outcome = grams ? 'Caught ' + grams + ' g!' : elapsed < cast.biteMs ? 'Too early!' : 'It got away!'
+  show(message,result,outcome)
   phase = 'ready'
-  play.textContent = '下一竿'
+  show(play, '下一竿', 'Next cast')
   if (index === casts.length) {
     phase = 'done'
     const verdict = target === null ? '共 ' + total + ' 克' :
       total === target ? '平局' : total > target ? '赢了 ' + (total-target) + ' 克' : '输了 ' + (target-total) + ' 克'
-    message.textContent = result + ' · ' + verdict
-    play.textContent = '再挑战同一局'
+    const summary = target === null ? 'Total ' + total + ' g' :
+      total === target ? 'Tie' : total > target ? 'Won by ' + (total-target) + ' g' : 'Lost by ' + (target-total) + ' g'
+    show(message,result + ' · ' + verdict,outcome + ' · ' + summary)
+    show(play, '再挑战同一局', 'Replay round')
     share.hidden = false
-    share.textContent = '复制好友挑战链接'
+    show(share, '复制好友挑战链接', 'Copy challenge link')
   }
 }
 
@@ -65,7 +69,7 @@ function tick() {
   if (elapsed >= bite + 700) return settle(elapsed)
   if (elapsed >= bite && lake.className !== 'bite') {
     lake.className = 'bite'
-    message.textContent = '咬钩了！快提竿！'
+    show(message, '咬钩了！快提竿！', 'A bite! Strike now!')
   }
   frame = requestAnimationFrame(tick)
 }
@@ -83,9 +87,9 @@ function action() {
   }
   phase = 'waiting'
   lake.className = ''
-  $('#turn').textContent = '第 ' + (index+1) + ' / 5 竿'
-  message.textContent = '等浮漂下沉…'
-  play.textContent = '提竿'
+  show($('#turn'), '第 ' + (index+1) + ' / 5 竿', 'Cast '+(index+1)+' / 5')
+  show(message, '等浮漂下沉…', 'Wait for the float to dip…')
+  show(play, '提竿', 'Strike')
   tick()
 }
 
@@ -94,8 +98,8 @@ document.addEventListener('visibilitychange', () => {
     pausedAt = performance.now()
     cancelAnimationFrame(frame)
     phase = 'paused'
-    message.textContent = '已暂停'
-    play.textContent = '继续钓鱼'
+    show(message, '已暂停', 'Paused')
+    show(play, '继续钓鱼', 'Resume fishing')
   }
 })
 play.onclick = action
@@ -113,9 +117,9 @@ share.onclick = async () => {
   url.search = new URLSearchParams({ seed, g: total })
   try {
     await navigator.clipboard.writeText(url.href)
-    share.textContent = '已复制，发给好友比一比！'
+    show(share, '已复制，发给好友比一比！', 'Copied! Challenge a friend.')
   } catch {
-    prompt('复制挑战链接发给好友', url.href)
+    prompt(t('复制挑战链接发给好友','Copy this challenge link'), url.href)
   }
 }
 reset(valid('seed', 0xffffffff) ? Number(query.get('seed')) : freshSeed())
