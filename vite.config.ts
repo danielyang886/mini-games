@@ -6,6 +6,7 @@ export default defineConfig({
     rolldownOptions: {
       input: [
         "index.html",
+        "games/echo/index.html",
         "games/halfies/index.html",
         "games/grid-duel/index.html",
         "games/fishing/index.html",

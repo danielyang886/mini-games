@@ -10,6 +10,7 @@ A collection of short browser games for solo play and friendly competition.
 
 ### Games
 
+- [Echo Heist](https://danielyang886.github.io/mini-games/games/echo/) · Record 12-second loops and team up with your past selves to escape four vaults.
 - [Halfies](https://danielyang886.github.io/mini-games/games/halfies/) · Cut five shapes in half for up to 500 points. Play daily or share the same challenge with a friend. Scores are unverified.
 - [Grid Duel](https://danielyang886.github.io/mini-games/games/grid-duel/) · Connect tiles over eight rounds against the computer or a friend on one device. After building, run `npm run rooms` for private rooms at http://127.0.0.1:4174/ and `npm run verify:duel` for tests.
 - [Float Fishing](https://danielyang886.github.io/mini-games/games/fishing/) · Strike when the float dips and compare total catch weight over five casts. Play solo or send a friend the same five casts. Shared scores are unverified.
@@ -37,6 +38,7 @@ Run `npm test` and `npm run build`. With Chrome and Playwright’s Firefox and W
 
 ### 游戏
 
+- [回声劫案](https://danielyang886.github.io/mini-games/games/echo/) · 录下 12 秒的行动，与过去的自己联手，从四座金库带回核心。
 - [Halfies](https://danielyang886.github.io/mini-games/games/halfies/) · 将五个图形对半切开，满分 500 分。可参加每日挑战或分享同一组题目给好友。分享分数未经验证。
 - [格子对决](https://danielyang886.github.io/mini-games/games/grid-duel/) · 与电脑或同屏好友下八轮棋，连接格子得分。构建后运行 `npm run rooms`，在 http://127.0.0.1:4174/ 使用私人房间，运行 `npm run verify:duel` 测试。
 - [浮漂小钓](https://danielyang886.github.io/mini-games/games/fishing/) · 浮漂下沉时提竿，五竿比总重量。可单人练习或分享同一组五竿给好友，分享成绩未经验证。
