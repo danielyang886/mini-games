@@ -15,4 +15,3 @@
   },
   "include": ["games", "tests/**/*.ts"]
 }
-
