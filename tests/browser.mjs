@@ -19,6 +19,11 @@ try {
       p.setDefaultTimeout(4500);
       const errors = [];
       p.on("pageerror", (e) => errors.push(e.message));
+      await p.goto(url);
+      await p.locator('a[href="./games/halfies/"]').click();
+      await p.waitForSelector("#board");
+      await p.locator("a.logo").click();
+      await p.waitForSelector("article");
       await p.goto(url + "?s=1234567");
       await p.waitForSelector("#pal", { state: "attached" });
       await p.evaluate(() => document.fonts.ready);
@@ -76,3 +81,4 @@ try {
 } finally {
   server.httpServer.close();
 }
+

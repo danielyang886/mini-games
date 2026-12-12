@@ -1,2 +1,8 @@
 import { defineConfig } from 'vite'
-export default defineConfig({ base: './', build: { sourcemap: false, license: true } })
+export default defineConfig({
+  base: './',
+  build: {
+    license: true,
+    rolldownOptions: { input: ['index.html', 'games/halfies/index.html'] }
+  }
+})

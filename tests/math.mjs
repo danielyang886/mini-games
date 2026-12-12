@@ -1,4 +1,4 @@
-import { shape, clip, area } from "../src/math.js";
+import { shape, clip, area } from "../games/halfies/src/math.js";
 import assert from "node:assert/strict";
 const square = [
   [0, 0],

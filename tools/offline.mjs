@@ -18,7 +18,7 @@ const files = (await readdir(root, { recursive: true, withFileTypes: false }))
   .map((f) => f.replaceAll("\\", "/"))
   .filter(
     (f) =>
-      /\.(css|js|woff2|html|svg|png|webmanifest)$/.test(f) && f !== "sw.js",
+      /\.(css|jpg|js|woff2|html|svg|png|webmanifest)$/.test(f) && f !== "sw.js",
   )
   .sort();
 const hash = createHash("sha256");
@@ -28,7 +28,7 @@ const version = hash.digest("hex").slice(0, 16);
 await writeFile(
   new URL("sw.js", root),
   `const base=self.registration.scope
-const prefix='foldscape-'+base+'-'
+const prefix='mini-games-'+base+'-'
 const cacheName=prefix+'${version}'
 const urls=${JSON.stringify(files)}.map(file=>new URL(file,base).href)
 self.addEventListener('install',event=>{ self.skipWaiting()
@@ -42,7 +42,7 @@ self.addEventListener('fetch',event=>{
   if(request.method!=='GET')return
   const url=new URL(request.url)
   if(request.mode==='navigate')url.search=''
-  const key=url.href===base?new URL('index.html',base).href:url.href
+  const key=url.pathname.endsWith('/')?new URL('index.html',url).href:url.href
   if(!urls.includes(key))return
   event.respondWith(caches.open(cacheName).then(cache=>cache.match(key)).then(hit=>hit||fetch(request)))
 })`,

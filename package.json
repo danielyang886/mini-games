@@ -1,11 +1,11 @@
 {
-  "name": "foldscape",
+  "name": "mini-games",
   "version": "2.0.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "test": "node --test tests/math.mjs",
+    "test": "node --test tests/math.mjs tests/grid-duel.mjs",
     "build": "vite build && node tools/offline.mjs",
     "preview": "vite preview",
     "verify:browser": "node tests/browser.mjs",
