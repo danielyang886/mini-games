@@ -1,0 +1,1 @@
+import"./modulepreload-polyfill-P2Xu9kJm.js";`serviceWorker`in navigator&&navigator.serviceWorker.register(`./sw.js`);

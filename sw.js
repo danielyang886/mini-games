@@ -1,7 +1,7 @@
 const base=self.registration.scope
-const prefix='foldscape-'+base+'-'
-const cacheName=prefix+'e2364391d4ee32aa'
-const urls=["assets/baloo-2-latin-800-normal-BbF3Etk1.woff2","assets/dm-sans-latin-ext-wght-normal-BOFOeGcA.woff2","assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2","assets/index-BgjJKVpg.css","assets/index-CxqEDLtI.js","index.html","mark.svg"].map(file=>new URL(file,base).href)
+const prefix='mini-games-'+base+'-'
+const cacheName=prefix+'8060c7cb1befc225'
+const urls=["assets/baloo-2-latin-800-normal-BbF3Etk1.woff2","assets/dm-sans-latin-ext-wght-normal-BOFOeGcA.woff2","assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2","assets/index-BgjJKVpg.css","assets/index-DDlm9gm7.js","assets/index-tx6lACXi.js","assets/modulepreload-polyfill-P2Xu9kJm.js","games/halfies/index.html","halfies.jpg","index.html","mark.svg"].map(file=>new URL(file,base).href)
 self.addEventListener('install',event=>{ self.skipWaiting()
   event.waitUntil(caches.open(cacheName).then(cache=>cache.addAll(urls.map(url=>new Request(url,{cache:"reload"})))))
 })
@@ -13,7 +13,7 @@ self.addEventListener('fetch',event=>{
   if(request.method!=='GET')return
   const url=new URL(request.url)
   if(request.mode==='navigate')url.search=''
-  const key=url.href===base?new URL('index.html',base).href:url.href
+  const key=url.pathname.endsWith('/')?new URL('index.html',url).href:url.href
   if(!urls.includes(key))return
   event.respondWith(caches.open(cacheName).then(cache=>cache.match(key)).then(hit=>hit||fetch(request)))
 })
