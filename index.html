@@ -9,7 +9,7 @@
 if (new URLSearchParams(location.search).has('s'))
   location.replace('./games/halfies/' + location.search + location.hash)
 </script>
-<style>*{box-sizing:border-box}body{color:#29203e;background:radial-gradient(#eadfc9 1px,#0000 1px) 50%/22px 22px,#fff9ed;width:min(94%,980px);margin:auto;font:600 16px system-ui,sans-serif}header,footer,section{justify-content:space-between;align-items:center;display:flex}header{border-bottom:2px solid;padding:28px 0;font-weight:900}header b{letter-spacing:-1px;font-size:22px}header span{letter-spacing:3px;font-size:12px}h1{letter-spacing:-.05em;margin:7vh 0 4vh;font-size:clamp(38px,7vw,76px);line-height:1.2}em{color:#7340ea;font-style:normal}main{grid-template-columns:repeat(2,1fr);gap:24px;display:grid}article,a{color:inherit;background:#fffdf7;border:3px solid;border-radius:26px;text-decoration:none;overflow:hidden;box-shadow:0 6px}a:hover,a:focus-visible{transform:translateY(-4px);box-shadow:0 10px}figure{aspect-ratio:1.95;background:#cbb4ff;border-bottom:3px solid;place-items:center;margin:0;display:grid;position:relative}figure small{background:#fff9ed;border:2px solid;border-radius:99px;padding:4px 12px;position:absolute;top:15px;left:16px}figure img{width:36%;transform:rotate(-12deg)}article figure{background:#85e4cc}.grid{grid-template-columns:repeat(3,1fr);gap:5px;width:31%;display:grid;transform:rotate(9deg)}i{aspect-ratio:1;background:#fff9ed;border:3px solid;border-radius:25%;box-shadow:0 3px}i:nth-child(odd){background:#ff805f}i:nth-child(4n){background:#8856fa}section{gap:8px;padding:22px}strong{font-size:26px}p{color:#574e66;margin:6px 0 0;font-size:14px}section b{color:#fff;white-space:nowrap;background:#29203e;border-radius:30px;padding:10px 16px}article section b{color:#524861;background:#eee9df}footer{padding:36px 0;font-size:13px}@media (width<=680px){body{width:90%}main{grid-template-columns:1fr}h1{margin:32px 0 24px}section{padding:15px}figure small{font-size:11px;top:9px;left:9px}}</style>
+<style>*{box-sizing:border-box}body{color:#29203e;background:radial-gradient(#eadfc9 1px,#0000 1px) 50%/22px 22px,#fff9ed;width:min(94%,980px);margin:auto;font:600 16px system-ui,sans-serif}header,footer,section{justify-content:space-between;align-items:center;display:flex}header{border-bottom:2px solid;padding:28px 0;font-weight:900}header b{letter-spacing:-1px;font-size:22px}header span{letter-spacing:3px;font-size:12px}h1{letter-spacing:-.05em;margin:7vh 0 4vh;font-size:clamp(38px,7vw,76px);line-height:1.2}em{color:#7340ea;font-style:normal}main{grid-template-columns:repeat(2,1fr);gap:24px;display:grid}article,a{color:inherit;background:#fffdf7;border:3px solid;border-radius:26px;text-decoration:none;overflow:hidden;box-shadow:0 6px}a:hover,a:focus-visible{transform:translateY(-4px);box-shadow:0 10px}figure{aspect-ratio:1.95;background:#cbb4ff;border-bottom:3px solid;place-items:center;margin:0;display:grid;position:relative}figure small{background:#fff9ed;border:2px solid;border-radius:99px;padding:4px 12px;position:absolute;top:15px;left:16px}figure img{width:36%;transform:rotate(-12deg)}main a:nth-child(2) figure{background:#85e4cc}article figure{background:#ffd18a}article i:nth-child(n){background:#fff9ed}article i:nth-child(2n){background:#7340ea}.grid{grid-template-columns:repeat(3,1fr);gap:5px;width:31%;display:grid;transform:rotate(9deg)}i{aspect-ratio:1;background:#fff9ed;border:3px solid;border-radius:25%;box-shadow:0 3px}i:nth-child(odd){background:#ff805f}i:nth-child(4n){background:#8856fa}section{gap:8px;padding:22px}strong{font-size:26px}p{color:#574e66;margin:6px 0 0;font-size:14px}section b{color:#fff;white-space:nowrap;background:#29203e;border-radius:30px;padding:10px 16px}article section b{color:#524861;background:#eee9df}footer{padding:36px 0;font-size:13px}@media (width<=680px){body{width:90%}main{grid-template-columns:1fr}h1{margin:32px 0 24px}section{padding:15px}figure small{font-size:11px;top:9px;left:9px}}</style>
   <script type="module" crossorigin src="./assets/index-tx6lACXi.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
 </head>
@@ -21,10 +21,14 @@ if (new URLSearchParams(location.search).has('s'))
 <figure><small>单人 · 好友挑战</small><img src="./mark.svg" alt=""></figure>
 <section><div><strong>Halfies</strong><p>切五刀，挑战完美对半分。</p></div><b>开玩 ↗</b></section>
 </a>
+<a href="./games/grid-duel/">
+<figure><small>人机 · 同屏双人</small><div class="grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></figure>
+<section><div><strong>格子对决</strong><p>同时落子，连成一片抢分。</p></div><b>开玩 ↗</b></section>
+</a>
 <article>
-<figure><small>双人联机计划</small><div class="grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></figure>
-<section><div><strong>格子对决</strong><p>同时落子，连成一片抢分。</p></div><b>筹备中</b></section>
+<figure><small>记忆挑战</small><div class="grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></figure>
+<section><div><strong>闪光回声</strong><p>记住亮起的顺序，按节奏复现。</p></div><b>筹备中</b></section>
 </article>
 </main>
-<footer>Mini Games <span>01 款可玩</span></footer>
+<footer>Mini Games <span>02 款可玩</span></footer>
 </body></html>
