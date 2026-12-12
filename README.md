@@ -4,7 +4,7 @@
 
 ## Mini Games
 
-[Open the arcade](https://danielyang886.github.io/mini-games/)
+## [🎮 Open the Arcade →](https://danielyang886.github.io/mini-games/)
 
 A collection of short browser games for solo play and friendly competition.
 
@@ -12,7 +12,7 @@ A collection of short browser games for solo play and friendly competition.
 
 - [Halfies](https://danielyang886.github.io/mini-games/games/halfies/) · Cut five shapes in half for up to 500 points. Play daily or share the same challenge with a friend. Scores are unverified.
 - [Grid Duel](https://danielyang886.github.io/mini-games/games/grid-duel/) · Connect tiles over eight rounds against the computer or a friend on one device. After building, run `npm run rooms` for private rooms at http://127.0.0.1:4174/ and `npm run verify:duel` for tests.
-- Flash Echo · In preparation. Repeat a growing sequence of lights.
+- Float Fishing · In preparation. Strike when the float dips and compare total catch weight over five casts.
 
 ### Development
 
@@ -26,7 +26,7 @@ Run `npm test` and `npm run build`. With Chrome and Playwright’s Firefox and W
 
 ## Mini Games
 
-[进入小游戏厅](https://danielyang886.github.io/mini-games/)
+## [🎮 进入游戏大厅 →](https://danielyang886.github.io/mini-games/)
 
 在浏览器里玩一局小游戏，独自挑战或与好友比拼。
 
@@ -34,7 +34,7 @@ Run `npm test` and `npm run build`. With Chrome and Playwright’s Firefox and W
 
 - [Halfies](https://danielyang886.github.io/mini-games/games/halfies/) · 将五个图形对半切开，满分 500 分。可参加每日挑战或分享同一组题目给好友。分享分数未经验证。
 - [格子对决](https://danielyang886.github.io/mini-games/games/grid-duel/) · 与电脑或同屏好友下八轮棋，连接格子得分。构建后运行 `npm run rooms`，在 http://127.0.0.1:4174/ 使用私人房间，运行 `npm run verify:duel` 测试。
-- 闪光回声 · 筹备中。复现逐轮加长的灯光序列。
+- 浮漂小钓 · 筹备中。浮漂下沉时提竿，五竿比总重量。
 
 ### 开发
 

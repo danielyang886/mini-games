@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "test": "node --test tests/math.mjs tests/grid-duel.mjs tests/flash-echo.mjs",
+    "test": "node --test tests/math.mjs tests/grid-duel.mjs tests/fishing.mjs",
     "rooms": "node tools/rooms.mjs",
     "verify:duel": "node tests/duel.mjs",
     "build": "vite build && node tools/offline.mjs",
